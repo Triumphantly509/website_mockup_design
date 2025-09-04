@@ -1,0 +1,133 @@
+:root {
+  --bright-orange: #FF9F1C;
+  --teal: #2EC4B6;
+  --pale-aqua: #CBF3F0;
+  --white: #FFFFFF;
+  --text-color: #333333;
+}
+
+/* Base Styles */
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: var(--pale-aqua);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background: var(--teal);
+  color: var(--white);
+  padding: 2rem 1rem;
+  text-align: center;
+}
+header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+}
+header p {
+  margin-top: 0.5rem;
+  font-size: 1.2rem;
+  color: var(--pale-aqua);
+}
+nav {
+  margin-top: 1rem;
+}
+nav a {
+  color: var(--white);
+  margin: 0 1rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+nav a:hover {
+  color: var(--bright-orange);
+}
+
+/* Layout & Ads */
+.layout {
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  gap: 1rem;
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.ad {
+  background: var(--pale-aqua);
+  border: 2px dashed var(--teal);
+  height: 250px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--text-color);
+}
+
+/* Post Grid */
+main {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.card {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.card h2 {
+  color: var(--teal);
+  margin: 0;
+}
+.card p {
+  flex-grow: 1;
+}
+.btn {
+  background: var(--bright-orange);
+  color: var(--white);
+  padding: 0.6rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+.btn:hover {
+  background: var(--teal);
+}
+
+/* Footer */
+footer {
+  background: var(--teal);
+  color: var(--white);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    flex-direction: row;
+    justify-content: center;
+  }
+  .ad {
+    flex: 1;
+    height: 150px;
+  }
+}
